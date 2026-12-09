@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sydney-trains-delay-predictor"
+version = "0.1.0"
+description = "Real-time Sydney Trains delay ingestion and forecasting pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "gtfs-realtime-bindings>=2.0.0",
+    "protobuf>=5.0.0",
+    "psycopg2-binary>=2.9.9",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
