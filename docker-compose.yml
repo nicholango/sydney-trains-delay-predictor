@@ -13,5 +13,18 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
+  api:
+    build: .
+    container_name: sydney_trains_api
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/sydney_trains
+      MODEL_PATH: /app/models/delay_model.joblib
+    volumes:
+      - ./models:/app/models:ro
+
 volumes:
   postgres_data:
